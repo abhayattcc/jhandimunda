@@ -167,7 +167,7 @@ box-shadow:inset 0 0 0 .7cqmin #8a0f0a,inset 0 0 0 1.4cqmin #fff6,inset 0 0 5cqm
 </div><div id="go"><em class="ab">ABHAYA GAME</em><b>JHANDI MUNDA</b><span>▶ TAP TO PLAY (Full Screen)</span><button id="ex">✕ CLOSE APP</button></div></div>
 <script>
 var F=[{n:'SPADE',c:'#23262d'},{n:'HEART',c:'#b50d28'},{n:'DIAMOND',c:'#b50d28'},{n:'CLUB',c:'#23262d'},{n:'JHANDI',c:'#d9560c'},{n:'MUNDA',c:'#6b3a12'}];
-var bets=[0,0,0,0,0,0],chip=10,nd=9,sel=3,busy=false,mute=false,$=function(i){return document.getElementById(i)},APP=$('app');
+var bets=[0,0,0,0,0,0],chip=10,nd=3,sel=1,busy=false,mute=false,$=function(i){return document.getElementById(i)},APP=$('app');
 function dv(i){return '<svg viewBox="0 0 100 100"><use href="#d'+i+'"/></svg>'}
 function bv(i){var big=(i==4||i==5);return '<svg viewBox="0 0 100 100"><use href="#'+(big?'pring2':'pring')+'"/><g transform="'+(big?'translate(0 0)':'translate(15 15) scale(.7)')+'"><use href="#pb'+i+'"/></g></svg>'}
 function sv(i){return '<svg viewBox="0 0 100 100"><use href="#s'+i+'"/></svg>'}
@@ -247,5 +247,5 @@ function exitApp(){try{var x=document.exitFullscreen||document.webkitExitFullscr
 $('ex').onclick=function(e){e.stopPropagation();exitApp()};
 $('roll').onclick=roll;
 $('clr').onclick=function(){if(busy)return;ac();bets=[0,0,0,0,0,0];$('msg').textContent='Bets cleared';clearHL();draw()};
-setDice(3);for(var q=0;q<9;q++)showFace(q,[0,4,5,1,2,3,0,4,5][q]);draw();
+setDice(1);for(var q=0;q<9;q++)showFace(q,[0,4,5,1,2,3,0,4,5][q]);draw();
 </script></body></html>
