@@ -307,7 +307,10 @@ function finish(res){var cnt=[0,0,0,0,0,0],net=0;res.forEach(function(r){cnt[r]+
 function note(k,a,l){return '<span class="mny '+k+'"><i class="mo">₹</i><span>'+l+' '+a+'</span></span>'}
 function flt(t,c){var d=document.createElement('div');d.className='float';d.style.color=c;d.innerHTML=t;APP.appendChild(d);setTimeout(function(){d.remove()},1900)}
 function rain(){for(var i=0;i<22;i++){(function(i){setTimeout(function(){var d=document.createElement('div');d.className='pt';d.textContent=Math.random()<.7?'🪙':'✨';d.style.left=Math.random()*95+'%';d.style.animationDuration=(1.1+Math.random()*.9)+'s';APP.appendChild(d);setTimeout(function(){d.remove()},2200)},i*60)})(i)}}
-$('go').onclick=function(){ac();lockLand();this.style.display='none'};
+$('go').onclick=function(){ac();lockLand();this.style.display='none';
+ /* first launch only: auto-play the how-to-play guide (needs this tap for voice permission) */
+ var first=false;try{if(!localStorage.getItem('jm_guide_seen')){localStorage.setItem('jm_guide_seen','1');first=true}}catch(e){}
+ if(first)setTimeout(function(){if(!G.on&&!busy)$('hp').onclick()},500)};
 $('hm').onclick=function(e){e.stopPropagation();stopHelp();$('go').style.display='flex'};
 function exitApp(){try{var x=document.exitFullscreen||document.webkitExitFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement)x.call(document)}catch(e){}
  try{if(window.Android&&Android.exit)Android.exit()}catch(e){}
