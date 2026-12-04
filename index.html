@@ -129,6 +129,20 @@ box-shadow:inset 0 0 0 .7cqmin #8a0f0a,inset 0 0 0 1.4cqmin #fff6,inset 0 0 5cqm
 .stage.hid .dwrap{visibility:hidden}
 .stage{grid-template-columns:repeat(3,auto);grid-auto-flow:row}
 .stage.m1{--d:calc(var(--D)*1.1)}.stage.m2{--d:calc(var(--D)*.9)}.stage.m3{--d:calc(var(--D)*.66)}
+/* ---------- REAL MONEY BET NOTE (stays after result) ---------- */
+.coin{right:2cqmin;top:2cqmin;width:36cqmin;height:19cqmin;border-radius:1.2cqmin;gap:1.6cqmin;padding:0 1.5cqmin;font:900 9.5cqmin Georgia,serif;color:#fff;text-shadow:0 .3cqmin .3cqmin #0009;border:.6cqmin solid #fff9;
+background:repeating-linear-gradient(135deg,#ffffff1c 0 .6cqmin,transparent .6cqmin 2cqmin),linear-gradient(135deg,var(--n1,#a9742f),var(--n2,#6a4318));
+box-shadow:inset 0 0 0 .7cqmin #0003,0 1cqmin 0 #0006,0 1.6cqmin 2cqmin #000a}
+.coin.n10{--n1:#a9742f;--n2:#6a4318}.coin.n50{--n1:#35c3d6;--n2:#0e7f9a}.coin.n100{--n1:#b79ae0;--n2:#7a5bb5}.coin.n200{--n1:#f4b43a;--n2:#c9740c}.coin.n500{--n1:#9aa59a;--n2:#5f6b60}
+.coin .rs{flex:none;font-style:normal;width:1.45em;height:1.45em;line-height:1.3em;text-align:center;font-size:.8em;border:.5cqmin solid #fff9;border-radius:50%;background:#0003}
+.coin.lost{border-color:#ff2a2a}
+.coin.lost:after{content:"";position:absolute;left:-3%;right:-3%;top:50%;height:1.4cqmin;background:#e60000;border-radius:1cqmin;transform:rotate(-12deg);box-shadow:0 0 0 .4cqmin #fffa}
+.pay{position:absolute;right:2cqmin;top:24cqmin;z-index:3;display:none;align-items:center;justify-content:center;gap:1.4cqmin;padding:.8cqmin 2.6cqmin;border-radius:1.2cqmin;border:.6cqmin solid #fff9;color:#fff;font:900 9.5cqmin Georgia,serif;white-space:nowrap;text-shadow:0 .3cqmin .3cqmin #0009;box-shadow:0 1cqmin 0 #0006,0 1.6cqmin 2cqmin #000a;animation:pop .35s}
+.pay.w{background:repeating-linear-gradient(135deg,#ffffff18 0 1px,transparent 1px 5px),linear-gradient(135deg,#1e88ff,#0a3d9e 55%,#3aa0ff)}
+.pay.l{width:15cqmin;height:15cqmin;padding:0;border-radius:50%;font-size:12cqmin;font-family:sans-serif;line-height:1;background:radial-gradient(circle at 35% 30%,#ff7a70,#e00000 60%,#8a0000);border-color:#fff}
+.pay .rs{font-style:normal;font-size:.8em;opacity:.95}
+.card.lose{filter:none}
+.card.lose:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:#0003;-webkit-backdrop-filter:grayscale(.85) brightness(.6);backdrop-filter:grayscale(.85) brightness(.6)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="s0" viewBox="0 0 100 100"><path fill="#15171c" d="M50 5C50 5 10 36 10 60c0 14 11 22 23 18 5-2 9-5 12-8-1 11-5 19-13 24h36c-8-5-12-13-13-24 3 3 7 6 12 8 12 4 23-4 23-18C90 36 50 5 50 5z"/></symbol>
@@ -195,15 +209,16 @@ document.addEventListener('fullscreenchange',lockO);document.addEventListener('w
 /* ---------- BOARD ---------- */
 var board=$('board');
 [3,5,0,2,4,1].forEach(function(i){var f=F[i];var c=document.createElement('div');c.className='card';c.id='c'+i;c.style.setProperty('--c',f.c);
- c.innerHTML='<i class="hit" id="h'+i+'"></i><b class="cn tl">'+sv(i)+'</b><b class="cn br">'+sv(i)+'</b><div class="art">'+bv(i)+'</div><div class="nm">'+f.n+'</div><span class="res" id="r'+i+'"></span><span class="hs" id="o'+i+'"></span><div class="coin" id="b'+i+'"></div>';
+ c.innerHTML='<i class="hit" id="h'+i+'"></i><b class="cn tl">'+sv(i)+'</b><b class="cn br">'+sv(i)+'</b><div class="art">'+bv(i)+'</div><div class="nm">'+f.n+'</div><span class="res" id="r'+i+'"></span><span class="hs" id="o'+i+'"></span><div class="coin" id="b'+i+'"></div><div class="pay" id="p'+i+'"></div>';
  c.onclick=function(){if(busy)return;ac();lockLand();bets[i]+=chip;clearHL();sChip();vib(15);draw();var b=$('b'+i);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
  board.appendChild(c)});
 var bn=document.createElement('div');bn.className='bn';bn.innerHTML='<i class="fw"></i><span>JHANDI</span><b>TRY YOUR LUCK · KHUB LIE</b><span>MUNDA</span><i class="fw"></i>';board.appendChild(bn);['tl','tr','bl','br'].forEach(function(p){var q=document.createElement('i');q.className='cs '+p;board.appendChild(q)});
 [10,50,100].forEach(function(v){var b=document.createElement('button');b.className='chip'+(v==chip?' on':'');b.textContent=v;
  b.onclick=function(){ac();sChip();chip=v;[].forEach.call($('chips').children,function(x){x.classList.remove('on')});b.classList.add('on')};$('chips').appendChild(b)});
 function total(){return bets.reduce(function(a,b){return a+b},0)}
-function draw(){$('tot').textContent=total();for(var i=0;i<6;i++){var b=$('b'+i);b.style.display=bets[i]?'flex':'none';b.textContent=bets[i]}}
-function clearHL(){for(var i=0;i<6;i++){var c=$('c'+i);c.classList.remove('win');c.classList.remove('lose');$('r'+i).style.display='none';$('o'+i).style.display='none';$('h'+i).style.display='none'}}
+function tier(a){return a<50?10:a<100?50:a<200?100:a<500?200:500}
+function draw(){$('tot').textContent=total();for(var i=0;i<6;i++){var b=$('b'+i);b.style.display=bets[i]?'flex':'none';if(bets[i]){b.className='coin n'+tier(bets[i]);b.innerHTML='<i class="rs">₹</i><span>'+bets[i]+'</span>'}}}
+function clearHL(){for(var i=0;i<6;i++){var c=$('c'+i);c.classList.remove('win');c.classList.remove('lose');$('r'+i).style.display='none';$('o'+i).style.display='none';$('h'+i).style.display='none';$('p'+i).style.display='none';$('b'+i).classList.remove('lost')}}
 /* ---------- DICE ---------- */
 var BASE=[[0,0],[0,180],[0,-90],[0,90],[-90,0],[90,0]],dw=[],cb=[],sp=[0,0,0,0,0,0,0,0,0],stage=$('stage');
 for(var k=0;k<9;k++){var w=document.createElement('div');w.className='dwrap';var h='<div class="sh"></div><div class="cube">';for(var j=0;j<6;j++)h+='<div class="f f'+j+'">'+dv(j)+'</div>';
@@ -223,18 +238,18 @@ function roll(){if(busy)return;ac();lockLand();if(!total()){$('msg').textContent
   res.forEach(function(r,k){sp[k]+=3;cb[k].style.transition='transform 1s cubic-bezier(.15,.8,.3,1) '+(k*.08)+'s';showFace(k,r);dw[k].classList.remove('toss');void dw[k].offsetWidth;dw[k].style.animationDelay=(k*.08)+'s';dw[k].classList.add('toss')});
   setTimeout(sLand,650);setTimeout(function(){vib(60)},700);setTimeout(function(){finish(res)},1250)},1980)}
 function finish(res){var cnt=[0,0,0,0,0,0],net=0;res.forEach(function(r){cnt[r]++});
- for(var i=0;i<6;i++){var h=$('h'+i),r=$('r'+i);
+ for(var i=0;i<6;i++){var h=$('h'+i),r=$('r'+i),p=$('p'+i);
   if(cnt[i]>0)$('c'+i).classList.add('win');h.textContent='\u00d7'+cnt[i];h.className='hit'+(cnt[i]?'':' z');h.style.display='block';
   if(!bets[i])continue;
   var o=$('o'+i),hv;
-  if(cnt[i]>0){var g=bets[i]*cnt[i];net+=g;hv=-g;r.innerHTML='<i class="mo">₹</i><span class="mt"><small>YOU WIN</small>'+g+'</span>';r.className='res w'}
-  else{net-=bets[i];hv=bets[i];$('c'+i).classList.add('lose');r.innerHTML='<i class="mo">₹</i><span class="mt"><small>YOU LOSE</small>'+bets[i]+'</span>';r.className='res l'}
+  if(cnt[i]>0){var g=bets[i]*cnt[i];net+=g;hv=-g;r.innerHTML='<i class="mo">₹</i><span class="mt"><small>YOU WIN</small>'+g+'</span>';r.className='res w';p.className='pay w';p.innerHTML='<i class="rs">₹</i>+'+g;p.style.display='flex'}
+  else{net-=bets[i];hv=bets[i];$('c'+i).classList.add('lose');r.innerHTML='<i class="mo">₹</i><span class="mt"><small>YOU LOSE</small>'+bets[i]+'</span>';r.className='res l';p.className='pay l';p.innerHTML='✗';p.style.display='flex';$('b'+i).classList.add('lost')}
   r.style.display='flex';o.className='hs '+(hv>0?'g':'p');o.innerHTML='<i class="mo">₹</i><span>HOUSE '+(hv>0?'GAINS ':'PAYS ')+Math.abs(hv)+'</span>';o.style.display='flex'}
  var col=net>0?'#6fd0ff':net<0?'#ff8a8a':'#fff',tt=net>0?'+'+net:net<0?'−'+(-net):'0',hn=-net,hcol=hn>0?'#6fd0ff':hn<0?'#ff8a8a':'#fff',ht=hn>0?'+'+hn:hn<0?'−'+(-hn):'0';
  $('msg').innerHTML='<span class="tt">'+(net>0?note('w',net,'PLAYER WINS'):net<0?note('l',-net,'PLAYER LOSES'):note('n',0,'PLAYER EVEN'))+'</span><span class="tt" style="font-size:.8em;margin-top:3px">'+(hn>0?note('w',hn,'HOUSE GAINS'):hn<0?note('l',-hn,'HOUSE PAYS'):note('n',0,'HOUSE EVEN'))+'</span>';
  $('last').innerHTML='Round <b style="color:'+col+'">'+tt+'</b>';
  if(net>0){sWin(2);vib([80,40,80,40,150]);rain()}else if(net<0){sLose()}
- bets=[0,0,0,0,0,0];busy=false;$('roll').disabled=false;$('clr').disabled=false;draw()}
+ bets=[0,0,0,0,0,0];busy=false;$('roll').disabled=false;$('clr').disabled=false;$('tot').textContent=0}
 function note(k,a,l){return '<span class="mny '+k+'"><i class="mo">₹</i><span>'+l+' '+a+'</span></span>'}
 function flt(t,c){var d=document.createElement('div');d.className='float';d.style.color=c;d.innerHTML=t;APP.appendChild(d);setTimeout(function(){d.remove()},1900)}
 function rain(){for(var i=0;i<22;i++){(function(i){setTimeout(function(){var d=document.createElement('div');d.className='pt';d.textContent=Math.random()<.7?'🪙':'✨';d.style.left=Math.random()*95+'%';d.style.animationDuration=(1.1+Math.random()*.9)+'s';APP.appendChild(d);setTimeout(function(){d.remove()},2200)},i*60)})(i)}}
@@ -246,6 +261,6 @@ function exitApp(){try{var x=document.exitFullscreen||document.webkitExitFullscr
  setTimeout(function(){if(history.length>1)history.back();else location.href='about:blank'},300)}
 $('ex').onclick=function(e){e.stopPropagation();exitApp()};
 $('roll').onclick=roll;
-$('clr').onclick=function(){if(busy)return;ac();bets=[0,0,0,0,0,0];$('msg').textContent='Bets cleared';clearHL();draw()};
+$('clr').onclick=function(){if(busy||!total())return;ac();bets=[0,0,0,0,0,0];$('msg').textContent='Bets cleared';clearHL();draw()};
 setDice(1);for(var q=0;q<9;q++)showFace(q,[0,4,5,1,2,3,0,4,5][q]);draw();
 </script></body></html>
