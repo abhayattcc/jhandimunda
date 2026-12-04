@@ -68,8 +68,12 @@ background-blend-mode:normal,multiply,multiply;box-shadow:inset 0 0 4cqmin #000b
 .f3{transform:rotateY(-90deg) translateZ(calc(var(--d)/2))}.f4{transform:rotateX(90deg) translateZ(calc(var(--d)/2))}.f5{transform:rotateX(-90deg) translateZ(calc(var(--d)/2))}
 .toss{animation:toss 1.05s cubic-bezier(.3,.1,.5,1)}
 @keyframes toss{0%{transform:translateY(0)}38%{transform:translateY(calc(var(--d)*-1.3)) scale(1.2)}68%{transform:translateY(0)}80%{transform:translateY(calc(var(--d)*-.3))}92%{transform:translateY(0)}96%{transform:translateY(calc(var(--d)*-.07))}100%{transform:none}}
-.cup{position:absolute;left:50%;top:6px;width:calc(var(--D)*4.4);height:calc(100% - 12px);margin-left:calc(var(--D)*-2.2);z-index:5;opacity:0;transform:translateY(-130%);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);border-radius:16px;
-background:repeating-linear-gradient(45deg,#0004 0 3px,transparent 3px 7px),repeating-linear-gradient(-45deg,#0004 0 3px,transparent 3px 7px),linear-gradient(90deg,#222,#6b6b6b 35%,#9a9a9a 50%,#555 75%,#1a1a1a);transition:transform .35s cubic-bezier(.5,0,.8,.6),opacity .15s}
+.cup{position:absolute;left:50%;top:4px;height:calc(var(--h) - 8px);width:calc((var(--h) - 8px)*1.05);margin-left:calc((var(--h) - 8px)*-.525);z-index:5;opacity:0;transform:translateY(-130%);cursor:pointer;filter:drop-shadow(0 1cqmin 1.2cqmin #000a);transition:transform .35s cubic-bezier(.5,0,.8,.6),opacity .15s}
+.cup svg{width:100%;height:100%;display:block;pointer-events:none}
+.cup.down{opacity:1;transform:none}
+.cup .bd{opacity:0}.cup.shake .bd{opacity:1}.dd{animation:ddj .12s infinite alternate}@keyframes ddj{from{transform:translateY(2px)}to{transform:translateY(-9px)}}
+.cup.idle{animation:bp 1.4s ease-in-out infinite alternate}
+@keyframes bp{to{filter:brightness(1.18);transform:scale(1.04)}}
 .cup.down{opacity:1;transform:none}
 .cup.shake{animation:shk .11s infinite alternate}
 @keyframes shk{0%{transform:translate(-12px,-5px) rotate(-3deg)}100%{transform:translate(12px,6px) rotate(3deg)}}
@@ -87,7 +91,7 @@ background:repeating-linear-gradient(45deg,#0004 0 3px,transparent 3px 7px),repe
 .btns{display:flex;gap:clamp(6px,1.6cqw,12px);flex:none}
 .btns button{flex:1;padding:clamp(9px,3cqh,18px) 4px;border:0;border-radius:14px;font:bold clamp(14px,4.2cqh,22px) Georgia,serif;box-shadow:0 5px 0 #0006;white-space:nowrap}
 .btns button:active{transform:translateY(3px);box-shadow:0 2px 0 #0006}
-#roll{flex:2;background:linear-gradient(#ffe27a,#e0a526);color:#3b2500}#clr{background:#eee;color:#222}
+#clr{background:#eee;color:#222}
 button:disabled{opacity:.5}
 .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:1cqw 2cqw;font:clamp(10px,2.5cqh,13px) sans-serif;opacity:.9;flex:none}
 @container (max-height:330px){.legend{display:none}}
@@ -189,12 +193,26 @@ box-shadow:inset 0 0 0 .7cqmin #0003,0 1cqmin 0 #0006,0 1.6cqmin 2cqmin #000a}
 <div class="board" id="board"></div>
 <div class="side">
  <div class="hd"><span>Total bet <b id="tot">0</b></span><span id="last"></span><button id="hp" title="How to play">❓</button><button id="snd">🔊</button><button id="hm" title="Home">✕</button></div>
- <div class="stage" id="stage"><div class="cup" id="cup"></div></div>
+ <div class="stage" id="stage"><div class="cup down idle" id="cup"><svg viewBox="0 0 210 200"><defs>
+<linearGradient id="bb" x1="0" x2="1"><stop offset="0" stop-color="#6e0a06"/><stop offset=".3" stop-color="#e02a1f"/><stop offset=".5" stop-color="#ff5545"/><stop offset=".75" stop-color="#c4160f"/><stop offset="1" stop-color="#5a0705"/></linearGradient>
+<radialGradient id="bi" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#7a0b08"/><stop offset="1" stop-color="#1c0201"/></radialGradient></defs>
+<ellipse cx="105" cy="184" rx="62" ry="10" fill="#0007"/>
+<path d="M28 66Q105 -22 182 66" fill="none" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<path d="M28 66Q105 -22 182 66" fill="none" stroke="#e6e6e6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M22 70L50 176Q105 196 160 176L188 70Z" fill="url(#bb)"/>
+<path d="M33 112Q105 136 177 112" fill="none" stroke="#ff8a7a" stroke-opacity=".45" stroke-width="4"/>
+<path d="M41 144Q105 168 169 144" fill="none" stroke="#ff8a7a" stroke-opacity=".35" stroke-width="4"/>
+<path d="M60 90L72 170" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="105" cy="70" rx="86" ry="26" fill="#e6281d" stroke="#ff9a8c" stroke-width="5"/>
+<ellipse cx="105" cy="73" rx="73" ry="19" fill="url(#bi)"/>
+<g class="bd"><g class="dd" style="animation-delay:0s"><g transform="rotate(-14 69 65)"><rect x="58" y="54" width="22" height="22" rx="5" fill="#ffee00" stroke="#b9ad8c" stroke-width="1.5"/><circle cx="69" cy="65" r="2" fill="#222"/></g></g><g class="dd" style="animation-delay:0.05s"><g transform="rotate(8 105 61)"><rect x="94" y="50" width="22" height="22" rx="5" fill="#ffee00" stroke="#b9ad8c" stroke-width="1.5"/><circle cx="100" cy="56" r="2" fill="#222"/><circle cx="110" cy="66" r="2" fill="#222"/></g></g><g class="dd" style="animation-delay:0.09s"><g transform="rotate(20 139 67)"><rect x="128" y="56" width="22" height="22" rx="5" fill="#ffee00" stroke="#b9ad8c" stroke-width="1.5"/><circle cx="134" cy="62" r="2" fill="#222"/><circle cx="144" cy="62" r="2" fill="#222"/><circle cx="139" cy="67" r="2" fill="#222"/><circle cx="134" cy="72" r="2" fill="#222"/><circle cx="144" cy="72" r="2" fill="#222"/></g></g></g><path d="M40 62Q80 44 130 46" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+<circle cx="24" cy="68" r="6" fill="#bbb" stroke="#555" stroke-width="2"/><circle cx="186" cy="68" r="6" fill="#bbb" stroke="#555" stroke-width="2"/>
+</svg></div></div>
  <div class="msg" id="msg">Tap a card to place your bet</div>
  <div class="row" id="dsel"></div>
  <div class="row" id="chips"></div>
- <div class="btns"><button id="clr">Clear</button><button id="roll">🎲 SHAKE &amp; ROLL</button></div>
- <div class="legend"><span>👆 Tap card = bet</span><span style="color:#6fd0ff">ନୀଳ = ଜିତିଲା</span><span style="color:#ff9a9a">ଲାଲ = ହାରିଲା</span></div>
+ <div class="btns"><button id="clr">Clear</button></div>
+ <div class="legend"><span>👆 Tap card = bet</span><span>🪣 Tap bucket = roll</span><span style="color:#6fd0ff">ନୀଳ = ଜିତିଲା</span><span style="color:#ff9a9a">ଲାଲ = ହାରିଲା</span></div>
 </div><div id="gb"></div><div class="gh" id="gh">👆<i></i></div><div id="go"><em class="ab">ABHAYA GAME</em><b>JHANDI MUNDA</b><span>▶ TAP TO PLAY (Full Screen)</span><button id="ex">✕ CLOSE APP</button></div></div>
 <script>
 var F=[{n:'SPADE',c:'#23262d'},{n:'HEART',c:'#b50d28'},{n:'DIAMOND',c:'#b50d28'},{n:'CLUB',c:'#23262d'},{n:'JHANDI',c:'#d9560c'},{n:'MUNDA',c:'#6b3a12'}];
@@ -220,14 +238,14 @@ function sLose(){var t=now();tone(t,330,.5,.18,'sawtooth',110);tone(t+.15,247,.5
 function vib(p){if(navigator.vibrate)navigator.vibrate(p)}
 $('snd').onclick=function(){mute=!mute;$('snd').textContent=mute?'🔇':'🔊'};
 /* ---------- HOW TO PLAY (Odia TTS, speaks once then stops) ---------- */
-var HT=['ଝଣ୍ଡି ମୁଣ୍ଡା ଖେଳକୁ ସ୍ୱାଗତ।','ପ୍ରଥମେ ଚିପ୍ ବାଛନ୍ତୁ: ଦଶ, ପଚାଶ କିମ୍ବା ଶହେ ଟଙ୍କା।','ତା\'ପରେ ଯେଉଁ କାର୍ଡରେ ବାଜି ଲଗାଇବାକୁ ଚାହାଁନ୍ତି, ସେଥିରେ ଟିପନ୍ତୁ। ଅନେକ ଥର ଟିପିଲେ ବାଜି ବଢ଼ିବ।','ଏକ, ଦୁଇ କିମ୍ବା ତିନି ପାଶା ବାଛନ୍ତୁ। ସେହି ଅନୁସାରେ ତିନି, ଛଅ କିମ୍ବା ନଅଟି ଗୁଟି ଗଡ଼ିବ।','ତା\'ପରେ ଶେକ୍ ଆଣ୍ଡ୍ ରୋଲ୍ ବଟନ୍ ଦବାନ୍ତୁ।','ପାଶାରେ କାର୍ଡର ଚିତ୍ର ଯେତେଥର ଆସିବ, ସେହି ପ୍ଲେୟାର ବାଜିର ସେତେ ଗୁଣ ଟଙ୍କା ଜିତିବ।','ଯଦି ଥରେ ହେଲେ ନଆସେ, ସେହି ପ୍ଲେୟାର ବାଜି ହାରିବ ଏବଂ ଲାଲ ଚିହ୍ନ ଦେଖାଯିବ।','ଶୁଭକାମନା!'];
+var HT=['ନମସ୍କାର! ଝଣ୍ଡି ମୁଣ୍ଡା ଖେଳକୁ ଆପଣଙ୍କୁ ସ୍ୱାଗତ।','ପ୍ରଥମେ, ତଳେ ଥିବା ଚିପ୍ ମଧ୍ୟରୁ ଗୋଟିଏ ବାଛନ୍ତୁ। ଦଶ ଟଙ୍କା, ପଚାଶ ଟଙ୍କା, କିମ୍ବା ଶହେ ଟଙ୍କା।','ଏହା ପରେ, ଆପଣ ଯେଉଁ ଛବିରେ ବାଜି ଲଗାଇବାକୁ ଚାହୁଁଛନ୍ତି, ସେହି କାର୍ଡ ଉପରେ ଟିପନ୍ତୁ। ଆଉ ଥରେ ଟିପିଲେ, ବାଜି ଆହୁରି ବଢ଼ିଯିବ।','ତା\'ପରେ, ଏକ, ଦୁଇ, କିମ୍ବା ତିନି ପାଶା ବାଛନ୍ତୁ। ଏକ ପାଶା ବାଛିଲେ ତିନିଟି, ଦୁଇ ପାଶା ବାଛିଲେ ଛଅଟି, ଆଉ ତିନି ପାଶା ବାଛିଲେ ନଅଟି ଗୁଟି ଗଡ଼ିବ।','ଏବେ, ଲାଲ ବାଲ୍ଟି ଉପରେ ଟିପନ୍ତୁ। ବାଲ୍ଟି ହଲିବ, ଆଉ ପାଶା ଗଡ଼ିବ।','ଯେଉଁ କାର୍ଡର ଛବି ପାଶାରେ ଯେତେଥର ଆସିବ, ସେହି କାର୍ଡରେ ବାଜି ଲଗାଇଥିବା ପ୍ଲେୟାର, ବାଜିର ସେତେ ଗୁଣ ଟଙ୍କା ଜିତିବ।','କିନ୍ତୁ ଯଦି ଥରେ ବି ନଆସେ, ତେବେ ସେହି ପ୍ଲେୟାର ବାଜି ହାରିବ, ଆଉ ଲାଲ ଚିହ୍ନ ଦେଖାଯିବ।','ଶୁଭକାମନା! ମଜା କରି ଖେଳନ୍ତୁ।'];
 var G={on:false,n:0,t:[],cls:[],msg:'',cup:null,gl:null,ov:null};
 var GS=[
 {o:'ଝଣ୍ଡି ମୁଣ୍ଡା ଖେଳକୁ ସ୍ୱାଗତ',e:'Welcome to Jhandi Munda',t:2600,go:function(){}},
 {o:'୧. ଚିପ୍ ବାଛନ୍ତୁ',e:'Pick a chip: 10, 50 or 100',t:4400,go:function(){var c=$('chips').children;gglow($('chips'));gmove(c[0],0);gtap(900);gmove(c[1],1500);gtap(2400);gmove(c[2],2900);gtap(3700)}},
 {o:'୨. କାର୍ଡରେ ଟିପି ବାଜି ଲଗାନ୍ତୁ',e:'Tap a card to bet. Tap again to raise',t:4400,go:function(){gglow($('c1'));gmove($('c1'),0);gtap(900);gt(function(){G.nt=gz('c1','<i class="rs">₹</i><span>50</span>','coin pop n50')},950);gtap(2300);gt(function(){var d=G.nt;d.className='coin gz n100';void d.offsetWidth;d.className='coin gz pop n100';d.innerHTML='<i class="rs">₹</i><span>100</span>'},2350)}},
 {o:'୩. ପାଶା ସଂଖ୍ୟା ବାଛନ୍ତୁ',e:'Choose 1, 2 or 3 dice',t:3600,go:function(){gglow($('dsel'));gmove($('dsel').children[1],0);gtap(900)}},
-{o:'୪. ଶେକ୍ ଆଣ୍ଡ୍ ରୋଲ୍ ଦବାନ୍ତୁ',e:'Press Shake & Roll',t:4000,go:function(){var cup=$('cup');gglow($('roll'));gmove($('roll'),0);gtap(900);gt(function(){G.cup=cup.className;cup.className='cup down shake';sRattle(1.2)},1300);gt(function(){cup.className=G.cup;G.cup=null},3200)}},
+{o:'୪. ଲାଲ ବାଲ୍ଟିରେ ଟିପନ୍ତୁ',e:'Tap the red bucket to roll',t:4000,go:function(){var cup=$('cup');gglow($('stage'));gmove($('cup'),0);gtap(900);gt(function(){G.cup=cup.className;cup.className='cup down shake';sRattle(1.2)},1300);gt(function(){cup.className=G.cup;G.cup=null},3200)}},
 {o:'ମିଳିଲେ ଜିତିଲା',e:'Card shows ×2 → player wins bet × 2',t:4400,go:function(){gclr();gcls('c1','win');gz('c1','×2','hit','block');var p=gz('c1','<i class="rs">₹</i>+200','pay w');gmove(p,500);gtap(1400);gt(function(){if(!mute)sWin(1)},300)}},
 {o:'ମିଳିଲା ନାହିଁ = ହାରିଲା',e:'No match → player loses, red ✗',t:4400,go:function(){gnote2();gmove(G.n2,0);gt(function(){gcls('c2','lose');G.n2.classList.add('lost');gz('c2','×0','hit z','block');var p=gz('c2','✗','pay l');gmove(p,100);if(!mute)sLose()},1400)}},
 {o:'ଶୁଭକାମନା!',e:'Good luck!',t:2600,go:function(){gclr();$('gh').style.display='none'}}
@@ -242,7 +260,7 @@ function gcls(id,c){$(id).classList.add(c);G.cls.push([id,c])}
 function gglow(e){gclr();e.classList.add('gl');G.gl=e}
 function gclr(){if(G.gl){G.gl.classList.remove('gl');G.gl=null}}
 function gsay(t,cb){var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){cb();return}
- try{var u=new SpeechSynthesisUtterance(t);u.lang='or-IN';if(G.ov)u.voice=G.ov;u.rate=.9;u.onend=cb;u.onerror=cb;ss.speak(u);gt(cb,14000)}catch(e){cb()}}
+ try{var u=new SpeechSynthesisUtterance(t);u.lang='or-IN';if(G.ov)u.voice=G.ov;u.rate=.95;u.pitch=1;u.onend=cb;u.onerror=cb;ss.speak(u);gt(cb,14000)}catch(e){cb()}}
 function gstep(n){if(!G.on)return;if(n>=GS.length){stopHelp();return}
  var s=GS[n],done=0;G.n=n;gclr();
  $('msg').innerHTML='<span class="gcap"><b>'+s.o+'</b><small>'+s.e+'</small><em>'+(n+1)+' / '+GS.length+(n==0&&G.nov?' · Odia voice not installed, animation only':'')+'</em></span>';
@@ -269,7 +287,7 @@ document.addEventListener('fullscreenchange',lockO);document.addEventListener('w
 var board=$('board');
 [3,5,0,2,4,1].forEach(function(i){var f=F[i];var c=document.createElement('div');c.className='card';c.id='c'+i;c.style.setProperty('--c',f.c);
  c.innerHTML='<i class="hit" id="h'+i+'"></i><b class="cn tl">'+sv(i)+'</b><b class="cn br">'+sv(i)+'</b><div class="art">'+bv(i)+'</div><div class="nm">'+f.n+'</div><span class="res" id="r'+i+'"></span><span class="hs" id="o'+i+'"></span><div class="coin" id="b'+i+'"></div><div class="pay" id="p'+i+'"></div>';
- c.onclick=function(){if(busy)return;ac();lockLand();bets[i]+=chip;clearHL();$('msg').textContent='Tap a card to place your bet';sChip();vib(15);draw();var b=$('b'+i);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
+ c.onclick=function(){if(busy)return;ac();lockLand();bets[i]+=chip;clearHL();cover();$('msg').textContent='Tap a card to place your bet';sChip();vib(15);draw();var b=$('b'+i);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
  board.appendChild(c)});
 var bn=document.createElement('div');bn.className='bn';bn.innerHTML='<i class="fw"></i><span>JHANDI</span><b>TRY YOUR LUCK · KHUB LIE</b><span>MUNDA</span><i class="fw"></i>';board.appendChild(bn);['tl','tr','bl','br'].forEach(function(p){var q=document.createElement('i');q.className='cs '+p;board.appendChild(q)});
 [10,50,100].forEach(function(v){var b=document.createElement('button');b.className='chip'+(v==chip?' on':'');b.textContent=v;
@@ -285,12 +303,12 @@ for(var k=0;k<9;k++){var w=document.createElement('div');w.className='dwrap';var
 function showFace(k,r){cb[k].style.transform='rotateX('+(BASE[r][0]+360*sp[k])+'deg) rotateY('+(BASE[r][1]+360*sp[k])+'deg)'}
 function setDice(n){sel=n;nd=n*3;stage.className='stage m'+n;for(var k=0;k<9;k++)dw[k].style.display=k<nd?'block':'none'}
 [1,2,3].forEach(function(n){var b=document.createElement('button');b.className='dbtn'+(n==sel?' on':'');b.textContent='🎲 '+n+' Dice';
- b.onclick=function(){if(busy)return;ac();sChip();setDice(n);$('msg').textContent=(n*3)+' dice will roll';[].forEach.call($('dsel').children,function(x){x.classList.remove('on')});b.classList.add('on')};$('dsel').appendChild(b)});
+ b.onclick=function(){if(busy)return;ac();sChip();setDice(n);cover();$('msg').textContent=(n*3)+' dice will roll';[].forEach.call($('dsel').children,function(x){x.classList.remove('on')});b.classList.add('on')};$('dsel').appendChild(b)});
 /* ---------- ROLL ---------- */
 function roll(){if(busy)return;stopHelp();ac();lockLand();if(!total()){$('msg').textContent='Choose a card first';return}
- busy=true;$('roll').disabled=true;$('clr').disabled=true;clearHL();$('msg').textContent='Shaking...';
+ busy=true;$('clr').disabled=true;clearHL();$('msg').textContent='Shaking...';
  var cup=$('cup');cb.forEach(function(c){c.style.transition='none'});
- cup.className='cup down';setTimeout(function(){stage.classList.add('hid')},250);setTimeout(sThud,300);setTimeout(function(){vib(40)},300);
+ cup.className='cup down';stage.classList.add('hid');setTimeout(function(){stage.classList.add('hid')},250);setTimeout(sThud,300);setTimeout(function(){vib(40)},300);
  setTimeout(function(){cup.className='cup down shake';sRattle(1.5);vib([30,40,30,40,30,40,30,40,30])},450);
  setTimeout(function(){var res=[];for(var z=0;z<nd;z++)res.push(Math.floor(Math.random()*6));
   cup.className='cup up';stage.classList.remove('hid');
@@ -307,7 +325,7 @@ function finish(res){var cnt=[0,0,0,0,0,0],net=0,L=[];res.forEach(function(r){cn
  var col=net>0?'#6fd0ff':net<0?'#ff8a8a':'#fff',tt=net>0?'+'+net:net<0?'−'+(-net):'0',hn=-net,hcol=hn>0?'#6fd0ff':hn<0?'#ff8a8a':'#fff',ht=hn>0?'+'+hn:hn<0?'−'+(-hn):'0';
  $('msg').innerHTML='<span style="font-size:2em;line-height:1.3">'+(hn>0?onote('w','ନେବ',hn):hn<0?onote('l','ଦେବ',-hn):onote('n','',0))+'</span>';$('last').innerHTML='';
  if(net>0){sWin(2);vib([80,40,80,40,150]);rain()}else if(net<0){sLose()}
- bets=[0,0,0,0,0,0];busy=false;$('roll').disabled=false;$('clr').disabled=false;$('tot').textContent=0}
+ bets=[0,0,0,0,0,0];busy=false;$('clr').disabled=false;$('tot').textContent=0}
 function od(n){return String(n).replace(/\d/g,function(d){return '୦୧୨୩୪୫୬୭୮୯'.charAt(d)})}
 function onote(k,w,a){return '<span class="mny '+k+'"><i class="mo">₹</i><span>'+(w?w+' ':'')+od(a)+'</span></span>'}
 function note(k,a,l){return '<span class="mny '+k+'"><i class="mo">₹</i><span>'+l+' '+a+'</span></span>'}
@@ -323,7 +341,10 @@ function exitApp(){try{var x=document.exitFullscreen||document.webkitExitFullscr
  try{window.close()}catch(e){}
  setTimeout(function(){if(history.length>1)history.back();else location.href='about:blank'},300)}
 $('ex').onclick=function(e){e.stopPropagation();exitApp()};
-$('roll').onclick=roll;
-$('clr').onclick=function(){if(busy||!total())return;ac();bets=[0,0,0,0,0,0];$('msg').textContent='Bets cleared';clearHL();draw()};
+$('cup').onclick=roll;
+function cover(){if(busy||G.on)return;var c=$('cup');c.className='cup down idle';stage.classList.add('hid')}
+$('stage').onclick=function(e){if(e.target!==$('cup'))cover()};
+cover();
+$('clr').onclick=function(){if(busy||!total())return;ac();bets=[0,0,0,0,0,0];$('msg').textContent='Bets cleared';clearHL();cover();draw()};
 setDice(1);for(var q=0;q<9;q++)showFace(q,[0,4,5,1,2,3,0,4,5][q]);draw();
 </script></body></html>
